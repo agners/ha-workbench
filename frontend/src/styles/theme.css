@@ -1,0 +1,108 @@
+/* Design tokens taken from the Home Assistant frontend default theme. */
+:root {
+  --primary-color: #009ac7;
+  --rgb-primary-color: 0, 154, 199;
+  --dark-primary-color: #0288d1;
+  --accent-color: #ff9800;
+  --rgb-accent-color: 255, 152, 0;
+  --primary-text-color: #141414;
+  --secondary-text-color: #5e5e5e;
+  --rgb-primary-text-color: 33, 33, 33;
+  --rgb-secondary-text-color: 114, 114, 114;
+  --text-primary-color: #ffffff;
+  --disabled-text-color: #bdbdbd;
+  --divider-color: rgba(0, 0, 0, 0.12);
+  --outline-color: rgba(0, 0, 0, 0.12);
+  --primary-background-color: #fafafa;
+  --secondary-background-color: #e5e5e5;
+  --card-background-color: #ffffff;
+  --rgb-card-background-color: 255, 255, 255;
+  --input-fill-color: rgb(245, 245, 245);
+  --input-idle-line-color: rgba(0, 0, 0, 0.42);
+  --error-color: #db4437;
+  --warning-color: #ffa600;
+  --success-color: #43a047;
+  --info-color: #039be5;
+  --rgb-error-color: 219, 68, 55;
+  --rgb-warning-color: 255, 166, 0;
+  --rgb-success-color: 67, 160, 71;
+  --scrollbar-thumb-color: rgb(194, 194, 194);
+  --code-editor-background-color: var(--card-background-color);
+  --shadow-color: rgba(0, 0, 0, 0.16);
+
+  --sidebar-background-color: var(--card-background-color);
+  --sidebar-icon-color: rgba(var(--rgb-primary-text-color), 0.6);
+  --app-header-background-color: var(--card-background-color);
+  --app-header-text-color: var(--primary-text-color);
+
+  --ha-font-family-body: "Roboto Variable", Roboto, Noto, sans-serif;
+  --ha-font-family-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --ha-border-radius-sm: 4px;
+  --ha-border-radius-md: 8px;
+  --ha-border-radius-lg: 12px;
+  --ha-border-radius-xl: 16px;
+  --ha-border-radius-3xl: 24px;
+  --ha-border-radius-pill: 9999px;
+  --header-height: 56px;
+  --dialog-shadow: 0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14),
+    0 9px 46px 8px rgba(0, 0, 0, 0.12);
+  --menu-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --primary-text-color: #e1e1e1;
+  --secondary-text-color: #9b9b9b;
+  --rgb-primary-text-color: 225, 225, 225;
+  --rgb-secondary-text-color: 155, 155, 155;
+  --disabled-text-color: #6f6f6f;
+  --divider-color: rgba(225, 225, 225, 0.12);
+  --outline-color: rgba(225, 225, 225, 0.12);
+  --primary-background-color: #111111;
+  --secondary-background-color: #282828;
+  --card-background-color: #1c1c1c;
+  --rgb-card-background-color: 28, 28, 28;
+  --input-fill-color: rgba(255, 255, 255, 0.05);
+  --input-idle-line-color: rgba(255, 255, 255, 0.42);
+  --scrollbar-thumb-color: rgb(84, 84, 84);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+
+  --codemirror-keyword: #c792ea;
+  --codemirror-operator: #89ddff;
+  --codemirror-variable: #f07178;
+  --codemirror-variable-2: #eeffff;
+  --codemirror-atom: #f78c6c;
+  --codemirror-number: #ff5370;
+  --codemirror-def: #82aaff;
+  --codemirror-string: #c3e88d;
+  --codemirror-string2: #c3e88d;
+  --codemirror-comment: #6f6f6f;
+  --codemirror-meta: #ffcb6b;
+  --codemirror-property: #c792ea;
+  --codemirror-qualifier: #decb6b;
+
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--primary-background-color);
+  color: var(--primary-text-color);
+  font-family: var(--ha-font-family-body);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
+}

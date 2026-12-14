@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ha-workbench"
+dynamic = ["version"]
+description = "Modern web based file editor for Home Assistant configuration"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["aiohttp>=3.11"]
+classifiers = [
+  "Framework :: AsyncIO",
+  "Programming Language :: Python :: 3",
+  "Topic :: Home Automation",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-aiohttp>=1.1", "ruff>=0.9"]
+
+[project.scripts]
+ha-workbench = "ha_workbench.cli:main"
+
+[tool.hatch.version]
+path = "src/ha_workbench/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ha_workbench"]
+# The frontend bundle is a build product and not tracked in git
+artifacts = ["src/ha_workbench/static/**"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+artifacts = ["src/ha_workbench/static/**"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF", "ASYNC", "S", "PTH", "D"]
+ignore = [
+  "D203",    # conflicts with D211
+  "D213",    # conflicts with D212
+  "S603",    # subprocess calls are a feature of this tool
+  "S607",
+  "ASYNC109", # timeouts are passed through to subprocesses and HTTP clients
+  "ASYNC230", # blocking file IO is wrapped in to_thread at the call sites
+  "ASYNC240", # single stat calls are cheaper than a thread hop
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S604", "D103", "ASYNC"]
+"dev/*" = ["D103", "S311"]

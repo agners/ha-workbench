@@ -1,0 +1,11 @@
+.git
+.venv
+.github
+**/node_modules
+**/__pycache__
+.pytest_cache
+.ruff_cache
+src/ha_workbench/static
+dist
+tests
+dev

@@ -1,0 +1,12 @@
+{
+  "LISTEN_IP": "127.0.0.1",
+  "PORT": 3218,
+  "BASEPATH": "/home/homeassistant/.homeassistant",
+  "HASS_API": "http://127.0.0.1:8123/api/",
+  "HASS_TOKEN": "<long-lived access token>",
+  "USERNAME": "admin",
+  "PASSWORD": "<output of ha-workbench --hash-password>",
+  "ALLOWED_NETWORKS": ["192.168.1.0/24", "127.0.0.1"],
+  "BANLIMIT": 5,
+  "IGNORE_PATTERN": [".storage", "__pycache__", "*.db*"]
+}

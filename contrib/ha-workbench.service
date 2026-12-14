@@ -1,0 +1,14 @@
+[Unit]
+Description=Workbench for Home Assistant
+After=network.target
+
+[Service]
+Type=simple
+# Run as the user that owns the Home Assistant configuration
+User=homeassistant
+WorkingDirectory=/home/homeassistant/.homeassistant
+ExecStart=/usr/local/bin/ha-workbench /etc/ha-workbench/settings.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

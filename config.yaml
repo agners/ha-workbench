@@ -1,0 +1,23 @@
+# Home Assistant app manifest. The repository root is the app folder.
+name: Workbench
+version: "1.0.0.dev0"
+slug: ha_workbench
+description: Modern web based editor for the Home Assistant configuration
+arch:
+  - amd64
+  - aarch64
+init: false
+ingress: true
+ingress_port: 3218
+watchdog: http://[HOST]:[PORT:3218]/api/health
+panel_icon: mdi:file-document-edit
+panel_title: Workbench
+homeassistant_api: true
+map:
+  - type: homeassistant_config
+    read_only: false
+    path: /config
+environment:
+  HC_BASEPATH: /config
+  # Only the Supervisor ingress proxy may connect; Home Assistant authenticates
+  HC_ALLOWED_NETWORKS: 172.30.32.2

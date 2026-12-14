@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+node_modules/
+# Build product of `npm run build` in frontend/
+src/ha_workbench/static/
+
+# Local settings
+settings.conf
